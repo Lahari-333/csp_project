@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Notifications') }} | Clean Community{% endblock %}
+{% block content %}
+<section class="page-heading compact-page-heading"><div class="container"><a class="back-link" href="{{ url_for('dashboard') }}"><i class="fa-solid fa-arrow-left"></i> {{ t('Back') }}</a><span class="eyebrow eyebrow-green">{{ t('Notifications') }}</span><h1>{{ t('Notifications') }}</h1><p>Updates about your sanitation reports.</p></div></section>
+<section class="section section-topless"><div class="container narrow-container">{% if notifications %}<div class="notification-list">{% for notification in notifications %}<a class="notification-item{% if not notification['is_read'] %} is-unread{% endif %}" href="{{ url_for('open_notification', notification_id=notification['id']) }}"><span><i class="fa-solid fa-{{ 'circle-check' if notification['notification_type'] == 'resolved' else 'trash' if notification['notification_type'] == 'deleted' else 'bell' }}"></i></span><div><b>{{ notification['message'] }}</b><small>{{ notification['created_at'] }}</small></div><i class="fa-solid fa-chevron-right"></i></a>{% endfor %}</div>{% else %}<div class="empty-state"><span><i class="fa-regular fa-bell"></i></span><h2>{{ t('No notifications yet') }}</h2><p>Updates to your complaints will appear here.</p></div>{% endif %}</div></section>
+{% endblock %}
